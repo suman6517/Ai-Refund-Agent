@@ -17,7 +17,7 @@ This repository is a hands-on learning lab for answering those questions. It pai
 
 ## Contents
 
-- [What you will learn](#what-you-will-learn)
+- [About the project](#about-the-project)
 - [How the agent works](#how-the-agent-works)
 - [Quick start](#quick-start)
 - [Run evaluations](#run-evaluations)
@@ -29,7 +29,7 @@ This repository is a hands-on learning lab for answering those questions. It pai
 - [Project map](#project-map)
 - [Limitations and troubleshooting](#limitations-and-troubleshooting)
 
-## What you will learn
+## About the project
 
 - Build a tool-using agent with a system prompt, conversation memory, and a structured response.
 - Define evaluation cases with inputs, expected answers, and expected tools.
@@ -41,8 +41,8 @@ The repository has two learning tracks:
 
 | Track | Start here | Focus |
 |---|---|---|
-| Metric fundamentals | [`understanding_metrics/`](understanding_metrics/) | Small multiplication agents that demonstrate each metric with minimal business logic |
-| Refund agent evaluation | [`evaluations/evaluate_all.py`](evaluations/evaluate_all.py) | A complete evaluation flow over customer support scenarios |
+| Metric fundamentals | [`evalutions/`](evalutions/) | Small multiplication agents that demonstrate each metric with minimal business logic |
+| Refund agent evaluation | [`evalutions/eval_all.py`](evalutions/eval_all.py) | A complete evaluation flow over customer support scenarios |
 
 ## How the agent works
 
@@ -69,7 +69,7 @@ class Answer(BaseModel):
 
 ```mermaid
 flowchart TD
-    Dataset["Eight refund scenarios"] --> Runner["evaluations/evaluate_all.py"]
+    Dataset["Eight refund scenarios"] --> Runner["evalutions/eval_all.py"]
     Runner --> Agent["LangChain refund agent"]
     Agent <--> Tools["Purchase history · date · refund calculation · ticket"]
     Agent --> Response["Structured answer + messages and tool calls"]
@@ -88,9 +88,8 @@ You need **Python 3.12+**, **uv**, and an **OpenAI API key** with access to the 
 ### 1. Get the project
 
 ```bash
-git clone https://github.com/Mohamad-Hachem/LangChain_Agent_Evaluation_System.git
-cd LangChain_Agent_Evaluation_System
-uv sync --locked
+git clone https://github.com/suman6517/Ai-Refund-Agent
+cd Ai-Refund-Agent
 ```
 
 ### 2. Configure your API key
@@ -108,7 +107,7 @@ The refund agent and its evaluator currently both use the model identifier `gpt-
 | Role | Configuration |
 |---|---|
 | Refund agent | [`agent/models.py`](agent/models.py) |
-| DeepEval judge | [`evaluations/model.py`](evaluations/model.py) |
+| DeepEval judge | [`evalutions/model.py`](evalutions/model.py) |
 
 If that identifier is unavailable to your account, change each file to a model supported by its respective library and your API account. The standalone multiplication examples specify their own models inside their scripts.
 
@@ -117,7 +116,7 @@ If that identifier is unavailable to your account, change each file to a model s
 Run commands from the repository root:
 
 ```bash
-uv run --env-file .env python evaluations/evaluate_all.py
+uv run --env-file .env python evalutions/eval_all.py
 ```
 
 This runs the refund agent once per scenario, evaluates all seven metrics, and prints reports in the terminal. Agent generation and LLM-based judging make API calls and incur usage costs.
@@ -128,7 +127,7 @@ This runs the refund agent once per scenario, evaluates all seven metrics, and p
 
 ### All seven metrics
 
-[`evaluations/evaluate_all.py`](evaluations/evaluate_all.py) is the main entry point. It performs evaluation in two stages:
+[`evalutions/eval_all.py`](evalutions/eval_all.py) is the main entry point. It performs evaluation in two stages:
 
 1. `dataset.evals_iterator(...)` runs four metrics against the execution trace captured by `CallbackHandler`.
 2. The runner collects the same run's structured answer and tool calls into an `LLMTestCase`. `evaluate(...)` then applies the remaining three metrics.
@@ -154,16 +153,16 @@ uv run --env-file .env python understanding_metrics/all_metrics.py
 For an individual metric applied to the refund agent:
 
 ```bash
-uv run --env-file .env python evaluations/task_completion.py
-uv run --env-file .env python evaluations/tool_correctness.py
-uv run --env-file .env python evaluations/answer_correctness.py
+uv run --env-file .env python evalutions/task-complete.py
+uv run --env-file .env python evalutions/tool_correctness.py
+uv run --env-file .env python evalutions/answer_correctness.py
 ```
 
-Each individual script invokes the agent again. Its configuration can differ from the combined runner. In particular, `evaluations/argument_correctness.py` collects tool calls but omits them from its `LLMTestCase`; use the combined runner for refund argument evaluation.
+Each individual script invokes the agent again. Its configuration can differ from the combined runner. In particular, `evalutions/argument_correctness.py` collects tool calls but omits them from its `LLMTestCase`; use the combined runner for refund argument evaluation.
 
 ## Evaluation metrics
 
-These thresholds are defined in `build_metrics()` in [`evaluations/evaluate_all.py`](evaluations/evaluate_all.py). Scores run from 0 to 1; a score at or above the threshold passes.
+These thresholds are defined in `build_metrics()` in [`evalutions/eval_all.py`](evalutions/eval_all.py). Scores run from 0 to 1; a score at or above the threshold passes.
 
 | Metric | DeepEval implementation | What it checks | Evidence | Threshold |
 |---|---|---|---|---:|
@@ -181,7 +180,7 @@ The `GEval` rubric checks the logical conclusion against the reference answer. R
 
 ## Evaluation dataset
 
-[`evaluations/dataset.py`](evaluations/dataset.py) defines eight DeepEval `Golden` cases. A golden describes the desired behavior before the agent runs; an `LLMTestCase` adds the actual output and observed tool calls afterward.
+[`evalutions/dataset.py`](evalutions/dataset.py) defines eight DeepEval `Golden` cases. A golden describes the desired behavior before the agent runs; an `LLMTestCase` adds the actual output and observed tool calls afterward.
 
 | Scenario | Expected behavior encoded in the dataset |
 |---|---|
@@ -240,8 +239,8 @@ A suggested reading order:
 
 1. Read [`understanding_metrics/tool_correctness.py`](understanding_metrics/tool_correctness.py) to see inputs, expected tools, actual tool calls, and scoring in one small example.
 2. Explore [`agent/prompts.py`](agent/prompts.py), [`agent/tools.py`](agent/tools.py), and [`agent/agent.py`](agent/agent.py) to understand the refund workflow.
-3. Read [`evaluations/dataset.py`](evaluations/dataset.py) to connect each business rule to an expected outcome.
-4. Follow [`evaluations/evaluate_all.py`](evaluations/evaluate_all.py) from trace capture to test case construction and scoring.
+3. Read [`evalutions/dataset.py`](evalutions/dataset.py) to connect each business rule to an expected outcome.
+4. Follow [`evalutions/eval_all.py`](evalutions/eval_all.py) from trace capture to test case construction and scoring.
 5. Inspect a failed case, change one part of the system, and rerun with the same evaluation settings.
 
 To evaluate your own agent, replace the sample data and tools, rewrite the system prompt, and define goldens for your task. Update `SUCCESSFUL_TASK_DESCRIPTION` and the `GEval` rubric in the combined runner so the judges assess your intended behavior.
@@ -259,11 +258,11 @@ Useful additions to the dataset include purchases exactly 30 days old, future pu
 | [`agent/objects.py`](agent/objects.py) | `Answer` and `PurchaseItem` Pydantic schemas |
 | [`agent/models.py`](agent/models.py) | Agent model configuration |
 | [`agent/streamlit_ui.py`](agent/streamlit_ui.py) | Three-tool chat demo |
-| [`evaluations/dataset.py`](evaluations/dataset.py) | Eight refund goldens with expected answers and tools |
-| [`evaluations/evaluate_all.py`](evaluations/evaluate_all.py) | Combined seven-metric evaluation runner |
-| [`evaluations/model.py`](evaluations/model.py) | Judge model configuration |
-| [`evaluations/`](evaluations/) | Individual refund metric scripts |
-| [`understanding_metrics/`](understanding_metrics/) | Standalone multiplication examples; the answer example is named `asnwer_correctness.py` |
+| [`evalutions/dataset.py`](evalutions/dataset.py) | Eight refund goldens with expected answers and tools |
+| [`evalutions/eval_all.py`](evalutions/eval_all.py) | Combined seven-metric evaluation runner |
+| [`evalutions/model.py`](evalutions/model.py) | Judge model configuration |
+| [`evalutions/`](evalutions/) | Individual refund metric scripts |
+| [`understanding_metrics/`](understanding_metrics/) | Standalone multiplication examples; the answer example is named `answer_correctness.py` |
 | [`screenshots/`](screenshots/) | Example terminal evaluation reports |
 | [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock) | Project dependencies and locked environment |
 | [`.env.example`](.env.example) | API key template |
@@ -278,7 +277,7 @@ This is an educational prototype with a small, single-turn evaluation dataset. T
 | Unexpected date-related failures | Align purchase dates, today's date, and the expected answers |
 | `No module named streamlit` | Use the demo command with `--with streamlit` |
 | Import errors when launching scripts | Run the documented file commands from the repository root; the scripts use local imports |
-| Argument correctness has missing evidence | Use `evaluations/evaluate_all.py`, which passes `tools_called` into each test case |
+| Argument correctness has missing evidence | Use `evalutions/eval_all.py`, which passes `tools_called` into each test case |
 | Different scores on a rerun | Compare model settings, dates, traces, and judge reasons before drawing conclusions |
 
 Start with the documented Python script commands. The package entry point declared in `pyproject.toml` points to a `main` function that is not currently implemented.
