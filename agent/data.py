@@ -19,7 +19,8 @@ users_data = {
     "user125": {
         "pencil": {
             "price": 3,
-            "date": "2026-10-14"
+            # "date": "2026-10-14"
+            "date": "2026-11-14"
         },
         "ruler": {
             "price": 5,
@@ -29,7 +30,8 @@ users_data = {
     "user126": {
         "backpack": {
             "price": 45,
-            "date": "2026-10-2"
+            # "date": "2026-10-2"
+            "date": "2026-11-2"
         },
         "water_bottle": {
             "price": 18,

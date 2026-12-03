@@ -7,7 +7,14 @@ authors = [
     { name = "Suman Baral", email = "ssumanbaral55@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "deepeval>=4.3.6",
+    "langchain>=1.5.2",
+    "langchain-openai>=1.8.5",
+    "langgraph>=1.2.24",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 ai-agent-evaluation-system = "ai_agent_evaluation_system:main"

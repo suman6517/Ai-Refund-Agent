@@ -49,11 +49,11 @@ def issue_refund_ticket(user: str, refund_amount: int) ->str:
 
 
 @tool
-def get_today_date(user: str) -> str:
-    """this tool will return todays date """
+def get_today_date() -> str:
+    """this tool will return todays date in YYYY-MM-DD format. This tool takes no argument """
 
     logging.info(f"using the date tool")
-    return date.today()
+    return date.today().isoformat()
 
 
 
